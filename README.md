@@ -33,9 +33,7 @@ Key goals:
 ### This Project (Web-Based)
 
 * `index.html` – mobile-first UI (canvas + controls)
-* `hw_server.py` – Flask backend API
-* `dataset/` – stroke data storage
-* `single/`, `stroke/`, `time/` – generated image outputs
+* `server.py` – Flask backend API
 
 The system preserves the **data format and logic** of the original implementation while introducing a new interaction layer.
 
@@ -213,7 +211,7 @@ pip install -r requirements.txt
 ### 4. Run Server
 
 ```bash
-python hw_server.py --file syl.txt --port 5000
+python server.py --file syl.txt --port 5000
 ```
 
 ### 5. Access Application

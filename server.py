@@ -14,7 +14,7 @@ DATASET_DIR = "dataset"
 IMAGE_DIRS   = {"single": "single", "stroke": "stroke", "time": "time"}
 IMG_SIZE     = 128
 
-app = Flask(__name__, static_folder=".")
+app = Flask(__name__, static_folder="static")
 CORS(app)
 
 TEXT_LINES = []
@@ -74,13 +74,6 @@ def normalize_strokes(strokes, img_size, padding=10):
     ox = (img_size - (max(all_x2) - min(all_x2))) / 2 - min(all_x2)
     oy = (img_size - (max(all_y2) - min(all_y2))) / 2 - min(all_y2)
     return [[(x + ox, y + oy) for x, y in s] for s in normed]
-
-
-STROKE_PALETTE = [
-    (245, 197, 24), (224, 90, 43),  (74, 222, 128), (96, 165, 250),
-    (244, 114, 182),(167, 139, 250),(52, 211, 153), (251, 146, 60),
-    (56, 189, 248), (232, 121, 249)
-]
 
 def generate_image(strokes, img_size, color_mode):
     img = Image.new("L", (img_size, img_size), 255)  # grayscale
