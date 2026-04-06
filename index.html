@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
-    <!-- ── Main app ── -->
     <div id="app">
       <header>
         <div class="logo">Myanmar HW Collector</div>
@@ -158,11 +157,10 @@
         </button>
       </div>
     </div>
-    <!-- /#app -->
 
     <div id="toast"></div>
 
-    <!-- ── User list overlay ── -->
+    <!-- User list overlay -->
     <div
       class="overlay"
       id="user-overlay"
@@ -187,7 +185,7 @@
       </div>
     </div>
 
-    <!-- ── New user overlay ── -->
+    <!-- New user overlay -->
     <div
       class="overlay"
       id="newuser-overlay"
@@ -235,7 +233,7 @@
       </div>
     </div>
 
-    <!-- ── Gallery / Browser overlay ── -->
+    <!-- Gallery / Browser overlay -->
     <div
       class="overlay"
       id="browser-overlay"
@@ -296,7 +294,7 @@
       </div>
     </div>
 
-    <!-- ── Settings overlay ── -->
+    <!-- Settings overlay -->
     <div id="settings-overlay" onclick="closeSheet(event, 'settings-overlay')">
       <div class="settings-dialog">
         <h2>
@@ -402,7 +400,7 @@
           </div>
         </div>
 
-        <!-- Collection section -->
+        <!-- Saves to Advance section -->
         <div class="settings-section">
           <div class="settings-row">
             <div>
@@ -511,17 +509,18 @@
           </div>
         </div>
 
-        <!-- Navigation section -->
+        <!-- Navigation section — input replacing slider -->
         <div class="settings-section">
           <div
             class="settings-row"
             style="flex-direction: column; align-items: stretch; gap: 12px"
           >
-            <!-- Equal 50/50 grid: line number | text preview -->
             <div
               style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"
             >
+              <!-- Line number input box -->
               <div
+                id="nav-input-box"
                 style="
                   background: var(--bg);
                   border: 1.5px solid var(--border);
@@ -532,7 +531,10 @@
                   align-items: center;
                   justify-content: center;
                   gap: 2px;
+                  cursor: text;
+                  transition: border-color 0.2s;
                 "
+                onclick="document.getElementById('nav-line-input').focus()"
               >
                 <div
                   style="
@@ -541,24 +543,37 @@
                     letter-spacing: 0.1em;
                     text-transform: uppercase;
                   "
+                  id="nav-input-label"
                 >
                   Line
                 </div>
-                <div
-                  id="nav-slider-val"
+                <input
+                  id="nav-line-input"
+                  type="number"
+                  min="1"
+                  inputmode="numeric"
+                  placeholder="—"
+                  oninput="onNavInput(this.value)"
                   style="
+                    background: none;
+                    border: none;
+                    outline: none;
+                    font-family: var(--mono);
                     font-size: 28px;
                     font-weight: 600;
                     color: var(--accent);
-                    line-height: 1;
+                    text-align: center;
+                    width: 100%;
+                    caret-color: var(--accent);
+                    -moz-appearance: textfield;
                   "
-                >
-                  —
-                </div>
+                />
                 <div style="font-size: 10px; color: var(--muted)">
-                  / <span id="nav-slider-max">—</span>
+                  / <span id="nav-input-max">—</span>
                 </div>
               </div>
+
+              <!-- Character preview box -->
               <div
                 style="
                   background: var(--bg);
@@ -582,68 +597,6 @@
                     text-align: center;
                     word-break: break-all;
                   "
-                  >—</span
-                >
-              </div>
-            </div>
-
-            <!-- Slider -->
-            <div>
-              <input
-                type="range"
-                id="nav-line-slider"
-                min="1"
-                max="100"
-                value="1"
-                oninput="onNavSlider(this.value)"
-                style="
-                  width: 100%;
-                  accent-color: var(--accent);
-                  cursor: pointer;
-                "
-              />
-              <!-- 5-point tick labels -->
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-                  margin-top: 2px;
-                "
-              >
-                <span
-                  style="font-size: 9px; color: var(--muted); text-align: left"
-                  >1</span
-                >
-                <span
-                  id="nav-tick-25"
-                  style="
-                    font-size: 9px;
-                    color: var(--muted);
-                    text-align: center;
-                  "
-                  >—</span
-                >
-                <span
-                  id="nav-tick-50"
-                  style="
-                    font-size: 9px;
-                    color: var(--muted);
-                    text-align: center;
-                  "
-                  >—</span
-                >
-                <span
-                  id="nav-tick-75"
-                  style="
-                    font-size: 9px;
-                    color: var(--muted);
-                    text-align: center;
-                  "
-                  >—</span
-                >
-                <span
-                  id="nav-slider-end"
-                  style="font-size: 9px; color: var(--muted); text-align: right"
                   >—</span
                 >
               </div>
@@ -713,7 +666,6 @@
         </div>
       </div>
     </div>
-    <!-- /#settings-overlay -->
 
     <script src="/static/script.js"></script>
   </body>

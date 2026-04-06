@@ -286,8 +286,6 @@ def main():
         TEXT_LINES = [l.strip() for l in f if l.strip()]
 
     print(f"\n  Loaded {len(TEXT_LINES)} lines from {args.file}")
-    print(f"  Server running — open http://<YOUR_MAC_IP>:{args.port} on your phone\n")
-    print("    Find your IP with:  ipconfig getifaddr en0\n")
 
     app.run(host=args.host, port=args.port, debug=False)
 

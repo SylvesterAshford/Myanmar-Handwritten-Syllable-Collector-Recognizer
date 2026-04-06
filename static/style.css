@@ -10,7 +10,7 @@
   --bg: #0e0f11;
   --surface: #16181c;
   --border: #2a2d35;
-  --accent: #4ADE80;
+  --accent: #1895FF;
   --accent2: #e05a2b;
   --text: #e8e8e8;
   --muted: #6b7280;
@@ -23,7 +23,7 @@
   --bg: #f4f4f5;
   --surface: #ffffff;
   --border: #d1d5db;
-  --accent: #15803D;
+  --accent: #1895FF;
   --accent2: #e05a2b;
   --text: #111827;
   --muted: #6b7280;
@@ -683,4 +683,13 @@ header {
 }
 .card-del:hover {
   background: #ef444420;
+}
+
+#nav-line-input::-webkit-outer-spin-button,
+#nav-line-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#nav-line-input {
+  -moz-appearance: textfield;
 }

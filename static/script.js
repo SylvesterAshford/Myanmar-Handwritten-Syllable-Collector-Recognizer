@@ -82,30 +82,18 @@ function redraw() {
   ctx.lineWidth = 1;
   const step = 30;
   for (let x = 0; x <= w; x += step) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
   }
   for (let y = 0; y <= h; y += step) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
   }
 
   if (strokes.length === 0 && !currentStroke) {
     ctx.strokeStyle = isLight ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.05)";
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 6]);
-    ctx.beginPath();
-    ctx.moveTo(w / 2, h / 2 - 20);
-    ctx.lineTo(w / 2, h / 2 + 20);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(w / 2 - 20, h / 2);
-    ctx.lineTo(w / 2 + 20, h / 2);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w/2, h/2-20); ctx.lineTo(w/2, h/2+20); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w/2-20, h/2); ctx.lineTo(w/2+20, h/2); ctx.stroke();
     ctx.setLineDash([]);
   }
 
@@ -118,9 +106,7 @@ function redraw() {
     if (s.length < 2) return;
     ctx.beginPath();
     ctx.moveTo(s[0].x, s[0].y);
-    for (let i = 1; i < s.length; i++) {
-      ctx.lineTo(s[i].x, s[i].y);
-    }
+    for (let i = 1; i < s.length; i++) ctx.lineTo(s[i].x, s[i].y);
     ctx.stroke();
   };
 
@@ -172,20 +158,6 @@ function nextLine() {
   }
 }
 
-function jumpLine() {
-  const val = parseInt(document.getElementById("jump-input").value);
-  if (!isNaN(val) && val >= 1 && val <= lines.length) {
-    currentIndex = val - 1;
-    saveCountForLine = 0;
-    updateDisplay();
-    clearCanvas();
-    document.getElementById("jump-input").value = "";
-    toast(`Jumped to line ${val}`);
-  } else {
-    toast(`Enter 1 – ${lines.length}`, true);
-  }
-}
-
 function updateProgress(saved) {
   totalSaved = saved;
   const pct = lines.length ? (saved / lines.length) * 100 : 0;
@@ -194,20 +166,10 @@ function updateProgress(saved) {
 }
 
 async function saveSample() {
-  if (!currentUser) {
-    toast("Select a user first", true);
-    return;
-  }
-  if (strokes.length === 0) {
-    toast("Draw something first", true);
-    return;
-  }
+  if (!currentUser) { toast("Select a user first", true); return; }
+  if (strokes.length === 0) { toast("Draw something first", true); return; }
 
-  const payload = {
-    user: currentUser,
-    index: currentIndex,
-    strokes: strokes,
-  };
+  const payload = { user: currentUser, index: currentIndex, strokes: strokes };
 
   try {
     const r = await fetch("/api/save", {
@@ -229,10 +191,7 @@ async function saveSample() {
       if (saveCountForLine >= SAVES_TO_ADVANCE) {
         saveCountForLine = 0;
         if (currentIndex < lines.length - 1) {
-          setTimeout(() => {
-            currentIndex++;
-            updateDisplay();
-          }, 400);
+          setTimeout(() => { currentIndex++; updateDisplay(); }, 400);
         }
       }
     } else {
@@ -257,9 +216,7 @@ async function loadUsers() {
         <div class="uname">${u.name}</div>
         <div class="uprog">${u.progress}/${d.total} samples (${pct}%)</div>
       </div>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
     `;
     el.onclick = () => selectUser(u.name, u.progress);
     list.appendChild(el);
@@ -284,10 +241,7 @@ async function createUser() {
   const sex  = document.getElementById("f-sex").value;
   const edu  = document.getElementById("f-edu").value.trim();
 
-  if (!name) {
-    toast("Name required", true);
-    return;
-  }
+  if (!name) { toast("Name required", true); return; }
 
   const r = await fetch("/api/users", {
     method: "POST",
@@ -343,9 +297,7 @@ let galleryMode = "single";
 let galleryUser = null;
 const galleryCache = {};
 
-function galleryCacheKey(user, mode) {
-  return `${user}|${mode}`;
-}
+function galleryCacheKey(user, mode) { return `${user}|${mode}`; }
 
 async function openBrowser() {
   galleryMode = "single";
@@ -377,10 +329,7 @@ async function browserLoadGallery() {
   const grid = document.getElementById("gallery-grid");
   const status = document.getElementById("gallery-status");
   grid.innerHTML = "";
-  if (!user) {
-    status.textContent = "";
-    return;
-  }
+  if (!user) { status.textContent = ""; return; }
   galleryUser = user;
 
   const key = galleryCacheKey(user, galleryMode);
@@ -399,21 +348,14 @@ async function browserLoadGallery() {
   try {
     const r = await fetch(
       `/api/gallery/${encodeURIComponent(user)}/${galleryMode}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ known: knownTxts }),
-      }
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ known: knownTxts }) }
     );
     d = await r.json();
   } catch (e) {
     status.textContent = "Network error.";
     return;
   }
-  if (d.error) {
-    status.textContent = d.error;
-    return;
-  }
+  if (d.error) { status.textContent = d.error; return; }
 
   const newItems = d.items;
   if (!galleryCache[key]) galleryCache[key] = { items: [] };
@@ -474,10 +416,8 @@ async function galleryDelete(user, fname, btn) {
 }
 
 async function openSettings() {
-  // Saves to Advance
   document.getElementById('settings-sta').value = SAVES_TO_ADVANCE;
 
-  // User dropdown
   const r = await fetch('/api/users');
   const d = await r.json();
   const sel = document.getElementById('settings-user-sel');
@@ -490,17 +430,14 @@ async function openSettings() {
     sel.appendChild(o);
   });
 
-  const total = lines.length || 100;
-  const slider = document.getElementById('nav-line-slider');
-  slider.max = total;
-  slider.value = currentIndex + 1;
-  document.getElementById('nav-slider-val').textContent = currentIndex + 1;
-  document.getElementById('nav-slider-max').textContent = total;
-  document.getElementById('nav-tick-25').textContent = Math.round(total * 0.25);
-  document.getElementById('nav-tick-50').textContent = Math.round(total * 0.50);
-  document.getElementById('nav-tick-75').textContent = Math.round(total * 0.75);
-  document.getElementById('nav-slider-end').textContent = total;
+  const total = lines.length || 0;
+  const inp = document.getElementById('nav-line-input');
+  inp.max = total;
+  inp.value = currentIndex + 1;
+  document.getElementById('nav-input-max').textContent = total;
   document.getElementById('nav-preview-text').textContent = lines[currentIndex] || '—';
+  document.getElementById('nav-input-label').textContent = 'Line';
+  inp.style.color = 'var(--accent)';
 
   document.getElementById('settings-light-toggle').checked =
     document.documentElement.classList.contains('light');
@@ -508,10 +445,30 @@ async function openSettings() {
   document.getElementById('settings-overlay').classList.add('open');
 }
 
-function onNavSlider(val) {
-  const idx = parseInt(val, 10) - 1;
-  document.getElementById('nav-slider-val').textContent = val;
-  document.getElementById('nav-preview-text').textContent = lines[idx] || '—';
+function onNavInput(val) {
+  const total = lines.length;
+  const n = parseInt(val);
+  const box = document.getElementById('nav-input-box');
+  const inp = document.getElementById('nav-line-input');
+  const lbl = document.getElementById('nav-input-label');
+  const prev = document.getElementById('nav-preview-text');
+
+  if (!val || val === '') {
+    inp.style.color = 'var(--accent)';
+    lbl.textContent = 'Line';
+    prev.textContent = '—';
+    return;
+  }
+
+  if (n >= 1 && n <= total) {
+    inp.style.color = 'var(--accent)';
+    lbl.textContent = 'Line';
+    prev.textContent = lines[n - 1] || '—';
+  } else {
+    inp.style.color = '#ef4444';
+    lbl.textContent = n > total ? 'Too high' : 'Invalid';
+    prev.textContent = '—';
+  }
 }
 
 function applySavesToAdvance(val) {
@@ -540,7 +497,7 @@ function settingsSelectUser(name) {
 }
 
 function settingsJumpLine() {
-  const val = parseInt(document.getElementById('nav-line-slider').value, 10);
+  const val = parseInt(document.getElementById('nav-line-input').value, 10);
   if (!isNaN(val) && val >= 1 && val <= lines.length) {
     currentIndex = val - 1;
     saveCountForLine = 0;
@@ -549,7 +506,7 @@ function settingsJumpLine() {
     closeOverlay('settings-overlay');
     toast(`Jumped to line ${val}`);
   } else {
-    toast(`Invalid line`, true);
+    toast(`Enter 1 – ${lines.length}`, true);
   }
 }
 
